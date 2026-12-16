@@ -22,8 +22,8 @@ export function bestCombination(state) {
   }
  }
  let added=capacity;while(added>0&&dp[added]===null)added--;
- const discount=current+added;
- return {codes:dp[added],added,discount,eligibleCount:candidates.length,savings:Math.round(state.order*discount)/100,payable:Math.max(0,Math.round(state.order*100-state.order*discount)/100)};
+ const discount=current+added, savedCents=Math.round(state.order*discount);
+ return {codes:dp[added],added,discount,eligibleCount:candidates.length,savings:savedCents/100,payable:Math.max(0,(Math.round(state.order*100)-savedCents)/100)};
 }
 export function applyCombination(state,codes){
  if(!Array.isArray(codes)||!codes.length||codes.length>100)return {ok:false,state,message:'No eligible coupons to apply.'};
